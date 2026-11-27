@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/Lenovo/Documents/end%20term%20practical/2.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+    <title>Dark Mode Toggle</title>
+
+    <style>
+        /* Light Theme */
+        :root {
+            --bg: #f4f4f4;
+            --text: #222222;
+            --card: #ffffff;
+            --accent: #007bff;
+        }
+
+        /* Dark Theme */
+        body.dark {
+            --bg: #181818;
+            --text: #ffffff;
+            --card: #292929;
+            --accent: #ff9800;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        /* Top Bar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+
+        h1 {
+            color: var(--text);
+        }
+
+        /* Button */
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Blog Cards */
+        .card {
+            background: var(--card);
+            color: var(--text);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .date {
+            color: var(--accent);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <h1>My Blog</h1>
+
+        <button id="toggleBtn">Dark mode</button>
+    </div>
+
+    <!-- First Blog Post -->
+    <div class="card">
+        <h2>Welcome to My Blog</h2>
+        <p class="date">27 November 2026</p>
+        <p>
+            Welcome to my blog! Here I share my thoughts,
+            experiences and interesting stories.
+        </p>
+    </div>
+
+    <!-- Second Blog Post -->
+    <div class="card">
+        <h2>Technology and Future</h2>
+        <p class="date">26 November 2026</p>
+        <p>
+            Technology is changing our world.
+            It makes our life easier and more connected.
+        </p>
+    </div>
+
+    <script>
+
+        let btn = document.getElementById("toggleBtn");
+
+        // Apply saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            btn.innerText = "Light mode";
+        }
+
+        // Toggle theme
+        btn.addEventListener("click", function() {
+
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+
+                btn.innerText = "Light mode";
+
+                localStorage.setItem("theme", "dark");
+
+            } else {
+
+                btn.innerText = "Dark mode";
+
+                localStorage.setItem("theme", "light");
+
+            }
+
+        });
+
+    </script>
+
+
+
+</body></html>
